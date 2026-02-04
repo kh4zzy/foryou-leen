@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>K + L ❤️</title>
+    <style>
+        body { background-color: #ffebef; font-family: 'Arial', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            text-align: center; 
+            width: 400px; 
+            transition: all 0.5s ease; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        .hidden { display: none !important; }
+        
+        button { padding: 12px 20px; font-size: 16px; border-radius: 50px; border: none; cursor: pointer; margin: 10px; background-color: #ff4d6d; color: white; font-weight: bold; }
+        .quiz-btn { width: 90%; display: block; margin: 10px auto; background-color: #fff0f3; color: #590d22; border: 1px solid #ffb3c1; transition: 0.3s; }
+        input { padding: 10px; width: 80%; margin: 15px 0; border: 2px solid #ffb3c1; border-radius: 10px; text-align: center; font-size: 16px; }
+
+        /* BIGGER MEMORY LANE STYLES */
+        #step3 { width: 800px; max-width: 95vw; }
+        .memory-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px; 
+            max-height: 65vh; 
+            overflow-y: auto; 
+            padding: 15px;
+            margin: 20px 0;
+            border-top: 2px solid #ffebef;
+        }
+        .memory-item { background: #fffafb; padding: 20px; border-radius: 15px; border: 1px solid #ffb3c1; text-align: left; }
+        .memory-item img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+        .memory-item h4 { margin: 5px 0; color: #ff4d6d; font-size: 1.1rem; }
+        .memory-text { font-size: 0.95em; color: #444; margin-top: 5px; line-height: 1.5; }
+        
+        #reaction-img { width: 100%; max-width: 250px; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; }
+
+        /* Heart Animation */
+        .heart { position: fixed; top: -10px; color: #ff4d6d; font-size: 20px; user-select: none; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) translateX(20px); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="step1" class="container">
+        <h1>I made this just for you leen ❤️</h1>
+        <p>Enter our anniversary</p>
+        <input type="text" id="dateInput" placeholder="DD/MM/YYYY">
+        <br>
+        <button onclick="checkDate()">Unlock</button>
+        <p id="error-msg" style="color:red; font-size: 14px;"></p>
+    </div>
+
+    <div id="step2" class="container hidden">
+        <div id="quiz-content">
+            <h2>Quick question heh...</h2>
+            <p>What do you think I love about you most?</p>
+            <button class="quiz-btn" onclick="revealTruth()">Your eyes</button>
+            <button class="quiz-btn" onclick="revealTruth()">Your voice</button>
+            <button class="quiz-btn" onclick="revealTruth()">Your smile</button>
+            <button class="quiz-btn" onclick="revealTruth()">Your intelligence</button>
+        </div>
+        <div id="truth-content" class="hidden">
+            <h1 style="color: #ff4d6d;">WRONG!!!</h1>
+            <p style="font-size: 20px;">I love EVERYTHING about you leen ❤️</p>
+            <button onclick="showMemoryLane()">A trip down memory lane...</button>
+        </div>
+    </div>
+
+    <div id="step3" class="container hidden">
+        <h1 style="color:#ff4d6d;">Our Memories</h1>
+        <div class="memory-grid">
+            <div class="memory-item"><img src="strawberries.jpg"><h4>Camden Market</h4><p class="memory-text">I remember getting dressed for our camden date, I was so scared about what you'd think about me. I had such a good time even though we were so awkward and you got your burger shat on LMAOOO.</p></div>
+            <div class="memory-item"><img src="primrose.jpg"><h4>Primrose</h4><p class="memory-text">Our first time in primrose after the camden date... Even though we say we hate primrose it'll always hold a special place in my heart. It's where I had my first kiss with the love of my life.</p></div>
+            <div class="memory-item"><img src="walking back from school.jpg"><h4>A walk back from school</h4><p class="memory-text">We've walked home together so much times but for some reason this day is just stuck in my head. It was just such a beautiful day and spending that with you was the best think I could've asked for.</p></div>
+            <div class="memory-item"><img src="ole and stein.jpg"><h4>Study Date... kinda?</h4><p class="memory-text">Our first "official" study session. TBH I went there with the intention of doing work but we ended up packing up early and walking home together LOL. I apologise for making you unserious...</p></div>
+            <div class="memory-item"><img src="first pasta date.jpg"><h4>Our first pasta date</h4><p class="memory-text">I went in there with high expectations... they let me down a lot. BUT. You made the day so much better by being with me. Even if we ate sub par food, just being with you made me the happiest guy alive.</p></div>
+            <div class="memory-item"><img src="first time in canary.jpg"><h4>First time in canary</h4><p class="memory-text">Our first time in canary! i loved this day a lot even though we lowkey got lost. I had other pictures but I didn't think you would recognise it so i just stuck with the most recognisable part. I HAD SO MUCH FUN WITH YOU!! the walk around the water, and when we sat in front of the restaurant on the waterfront I felt so happy.</p></div>
+            <div class="memory-item"><img src="pastation.jpg"><h4>PaStation Date</h4><p class="memory-text">You were so so beautiful on this day! [as you usually are], but that day just stuck with me. I was never one to enjoy walking but ever since I met you, I would rather walk than take the bus just so I can spend extra time with you. I hope you know how much I care for and love you leen.</p></div>
+            <div class="memory-item"><img src="winter market.jpg"><h4>The winter market</h4><p class="memory-text">I loved everything about this day. From the moment we stepped into the winter market to after when we was going home and we held hands walking. Even the food was good which sometimes is a rarity to find. That hot chocolate though... it was to die for. We def need to go back next christmas and try everything else that was there.</p></div>
+            <div class="memory-item"><img src="smoke and pepper.jpg"><h4>Smoke and Pepper</h4><p class="memory-text">Even though everything that could've gone wrong went wrong, I still had a lot of fun. I always do when im with you. You're like a beacon of joy. Even when my phone was on its deathbed and it was a shitty day before, you still managed to light it up and make me smile.</p></div>
+            <div class="memory-item"><img src="final.jpg"><h4>Canary/bike ride around the city</h4><p class="memory-text">And we reach to the most recent one [i dont have any pictures from uno SORRY!!]. From the burger shop to the bike ride to watching tiktok together I had so much fun. Especially the bikes. That was my second highlight of the day, the first being seeing you.</p></div>
+        </div>
+        <button onclick="showFinal()">Ready for one last question?</button>
+    </div>
+
+    <div id="step4" class="container hidden">
+        <img id="reaction-img" src="please.jpg">
+        <h1 id="main-q">Will you be my Valentine?</h1>
+        <button id="yesBtn" onclick="celebrate()">YES</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+
+    <script>
+        function checkDate() {
+            const userInput = document.getElementById('dateInput').value.trim();
+            if (userInput === "16/07/2024") {
+                // MUSIC STARTS HERE!
+                const song = document.getElementById('mySong');
+                song.play();
+
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                document.getElementById('error-msg').innerText = "Hint hint! it was a day when we were on a school trip together under the beautiful starry lights... (DD/MM/YYYY)";
+            }
+        }
+
+        function revealTruth() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('truth-content').classList.remove('hidden');
+        }
+
+        function showMemoryLane() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+
+        function showFinal() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        }
+
+        function moveNo() {
+            const no = document.getElementById('noBtn');
+            no.style.position = "fixed";
+            no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+            no.style.top = Math.random() * (window.innerHeight - 100) + "px";
+            
+            const img = document.getElementById('reaction-img');
+            const sadImages = ["sad1.jpg", "sad2.jpg", "sad3.jpg", "sad4.jpg", "sad5.jpg", "sad6.jpg", "sad7.jpg","sad8.jpg", "sad9.jpg", "sad10.jpg"]; 
+            img.src = sadImages[Math.floor(Math.random() * sadImages.length)];
+        }
+
+        function celebrate() {
+            document.getElementById('main-q').innerText = "YAYYYYYY! YOU JUST MADE ME THE HAPPIEST MAN IN THE WORLD! ❤️";
+            document.getElementById('noBtn').classList.add('hidden');
+            document.getElementById('yesBtn').style.transform = "scale(1.5)";
+            document.getElementById('reaction-img').src = "happy.jpg";
+            setInterval(createHeart, 300); 
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; 
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
